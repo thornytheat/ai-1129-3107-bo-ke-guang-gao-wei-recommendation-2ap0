@@ -1,5 +1,5 @@
 from .contracts import RequestError,SponsorBrief
-from .parsing import instant,tokenize,typed,fragments,MAX_TEXT
+from .parsing import instant,tokenize,typed,fragments,parse_withdrawals,MAX_TEXT
 
 FIELD_RULES={'category': ('text', '品牌类目'),
  'audience': ('tags', '目标听众'),
@@ -50,17 +50,22 @@ def parse(payload):
     if not isinstance(submitted,dict):
         raise RequestError(dict(issues,campaign_brief='业务条件应为对象'))
     checks,errors=check_criteria(submitted)
+    withdraws,withdraw_error=parse_withdrawals(payload.get('withdrawals'))
+    if withdraw_error:
+        issues['withdrawals']=withdraw_error
     if issues or errors:
         raise RequestError(issues|errors)
     verify_business_fields(checks)
-    return SponsorBrief(listening_slot,at,checks,tokenize(listening_slot),amount)
+    return SponsorBrief(listening_slot,at,checks,tokenize(listening_slot),amount,withdraws)
 
 
 def describe_request(details):
     proof=[]
     for term in details.terms:
         proof.append(dict(term=term.term,offset=[term.start,term.end],excerpt=term.excerpt(details.text)))
-    return dict(text=details.text,as_of=details.as_of.isoformat(),campaign_brief=details.campaign_brief,top_k=details.top_k,terms=proof)
+    withdraws=[dict(id=item.key,at=item.at.isoformat() if item.at else None) for item in details.withdrawals]
+    return dict(text=details.text,as_of=details.as_of.isoformat(),campaign_brief=details.campaign_brief,top_k=details.top_k,
+                terms=proof,withdrawals=withdraws)
 
 def verify_business_fields(business):
     invalid={}

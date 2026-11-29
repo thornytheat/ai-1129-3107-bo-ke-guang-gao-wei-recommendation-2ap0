@@ -7,6 +7,7 @@ from .audience_overlap.service import retrieve
 from .sponsor_exclusion.service import assess,review_matrix
 from .campaign_pacing.service import select,shortlist_tradeoffs,text_baseline
 from .placement_audit.service import trace,evaluate_results
+from .rebooking.service import RebookingLedger
 from .settings import case_records,source_records
 
 
@@ -17,6 +18,7 @@ class EvidenceChain:
     recall: object
     eligibility: object
     selection: object
+    rebooking: object = None
 
     def receipt(self):
         order=self.request
@@ -26,17 +28,22 @@ class EvidenceChain:
         comparison=text_baseline(self.eligibility,self.recall,order.top_k)
         scope=review_matrix(self.eligibility)
         details=shortlist_tradeoffs(self.selection)
-        return {'audit':ruling,'baseline':comparison,'rejections':denied,'tradeoffs':details,'review_by_dimension':scope,**chosen}
+        receipt={'audit':ruling,'baseline':comparison,'rejections':denied,'tradeoffs':details,'review_by_dimension':scope,**chosen}
+        if self.rebooking is not None:
+            receipt['rebooking']=self.rebooking.as_receipt()
+        return receipt
 
     def stage(self,name):
         if name=='audit':
             return self.receipt()
         if name in ('recall','eligibility','ranking'):
             return getattr(self,{'ranking':'selection'}.get(name,name)).as_receipt()
+        if name=='rebooking':
+            return self.rebooking.as_receipt()
         return {'request':lambda:describe_request(self.request),'snapshot':lambda:snapshot_receipt(self.view)}[name]()
 
 
-def assemble(payload, input_feed):
+def assemble(payload, input_feed, ledger=None):
     order=parse(payload)
     yield order
     input_view=snapshot(input_feed,order.as_of)
@@ -45,11 +52,14 @@ def assemble(payload, input_feed):
     yield recalled
     qualified=assess(order,input_view,recalled)
     yield qualified
-    yield select(order,qualified)
+    chosen=select(order,qualified)
+    yield chosen
+    book=RebookingLedger() if ledger is None else ledger
+    yield book.propose(order,input_view,qualified,chosen)
 
 
-def run_search(body,data):
-    return EvidenceChain(*assemble(body,data))
+def run_search(body,data,ledger=None):
+    return EvidenceChain(*assemble(body,data,ledger=ledger))
 
 
 def replay(casebook,feed,cutoff=5):

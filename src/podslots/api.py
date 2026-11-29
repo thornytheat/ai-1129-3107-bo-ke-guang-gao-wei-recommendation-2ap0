@@ -4,13 +4,15 @@ from typing import Annotated,Literal
 from fastapi import Body,Depends,FastAPI,HTTPException,Query
 from fastapi.responses import JSONResponse
 
-from .brief_parser.contracts import RequestError
-from .brief_parser.service import FIELD_RULES
+from .brief_parser.contracts import RequestError,SponsorBrief
+from .brief_parser.service import FIELD_RULES,parse
 from .flow import run_search,replay
+from .rebooking.service import RebookingLedger
 from .settings import TITLE,ROLE,FORM,SCENARIO,case_records,source_records
 
 app=FastAPI(title=TITLE,description=SCENARIO,version='1.0.0',redoc_url=None)
-Category=Literal['request','snapshot','recall','eligibility','ranking','audit']
+Category=Literal['request','snapshot','recall','eligibility','ranking','audit','rebooking']
+LEDGER=RebookingLedger()
 
 
 @app.exception_handler(RequestError)
@@ -47,7 +49,7 @@ def active_feed():
 
 
 def requested_run(form:Annotated[dict,Body()],feed:Annotated[list,Depends(active_feed)]):
-    return run_search(form,feed)
+    return run_search(form,feed,ledger=LEDGER)
 
 
 def presentation(phase):
@@ -57,8 +59,30 @@ def presentation(phase):
     return expose
 
 
-for column,phase in (('brief_parser', 'request'), ('episode_inventory', 'snapshot'), ('audience_overlap', 'recall'), ('sponsor_exclusion', 'eligibility'), ('campaign_pacing', 'ranking'), ('placement_audit', 'audit'), ('search', 'audit')):
+for column,phase in (('brief_parser', 'request'), ('episode_inventory', 'snapshot'), ('audience_overlap', 'recall'), ('sponsor_exclusion', 'eligibility'), ('campaign_pacing', 'ranking'), ('placement_audit', 'audit'), ('rebooking', 'rebooking'), ('search', 'audit')):
     app.post('/api/v1/'+column,operation_id=column)(presentation(phase))
+
+
+def _stages(form,feed):
+    chain=run_search(form,feed,ledger=LEDGER)
+    return chain.request,chain.view,chain.eligibility,chain.selection
+
+
+@app.post('/api/v1/rebooking/confirm')
+def confirm_rebooking(form:Annotated[dict,Body()],feed:Annotated[list,Depends(active_feed)]):
+    return LEDGER.confirm(*_stages(form,feed)).as_receipt()
+
+
+def parsed(form:Annotated[dict,Body()]):
+    return parse(form)
+
+
+@app.post('/api/v1/rebooking/replay')
+def replay_rebooking(order:Annotated[SponsorBrief,Depends(parsed)]):
+    try:
+        return LEDGER.replay(order).as_receipt()
+    except KeyError as problem:
+        raise HTTPException(status_code=404,detail=str(problem.args[0] if problem.args else problem)) from problem
 
 
 @app.get('/api/v1/cases/{key}/result')

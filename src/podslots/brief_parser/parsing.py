@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 import re
 import unicodedata
 
-from .contracts import Span
+from .contracts import Span, Withdrawal
 
 TOKENS = re.compile(r'[\u3400-\u9fff]|(?:(?![\u3400-\u9fff])[^\W\d_])+|\d+', flags=re.UNICODE)
 CJK = re.compile(r'[\u3400-\u9fff]')
@@ -65,6 +65,32 @@ def instant(value):
     if parsed.utcoffset() is None:
         raise ValueError('时间必须含时区')
     return parsed.astimezone(timezone.utc)
+
+
+def parse_withdrawals(raw):
+    if raw is None:
+        return (), None
+    if not isinstance(raw,list) or len(raw)>30:
+        return (), '撤档记录应为不超过 30 条的列表'
+    seen=set(); answer=[]
+    for entry in raw:
+        if not isinstance(entry,dict) or 'id' not in entry or set(entry)-{'id','at'}:
+            return (), '撤档记录应仅含标识和可选撤档时间'
+        key=entry['id']
+        if not isinstance(key,str) or not key.strip() or len(key)>80:
+            return (), '撤档标识应为短文本'
+        key=unicodedata.normalize('NFKC',key).strip()
+        if key in seen:
+            return (), f'撤档记录重复 {key}'
+        at=None
+        if entry.get('at') is not None:
+            try:
+                at=instant(entry['at'])
+            except ValueError:
+                return (), f'撤档时间格式不符 {key}'
+        seen.add(key)
+        answer.append(Withdrawal(key,at))
+    return tuple(answer), None
 
 
 def typed(value, kind):

@@ -20,6 +20,13 @@ docker compose exec -T app python -m podslots.cli search exception
 docker compose exec -T app python -m podslots.cli evaluate --cutoff 5
 ```
 
+撤档改签（本地虚拟环境执行，确认台账写入 `--store` 目录）：
+
+```sh
+.venv/bin/python -m podslots.cli confirm 请求.json --store 确认台账目录
+.venv/bin/python -m podslots.cli rebook  请求.json --store 确认台账目录
+```
+
 ## 输入和复核
 
 - 使用 `GET /api/v1/cases` 获取完整查询样例。将 `request` 对象发送到搜索接口，可修改业务条件进行复盘。
@@ -35,3 +42,4 @@ docker compose exec -T app python -m podslots.cli evaluate --cutoff 5
 | `sponsor_exclusion` | `/api/v1/sponsor_exclusion` |
 | `campaign_pacing` | `/api/v1/campaign_pacing` |
 | `placement_audit` | `/api/v1/placement_audit` |
+| `rebooking` | `/api/v1/rebooking` |

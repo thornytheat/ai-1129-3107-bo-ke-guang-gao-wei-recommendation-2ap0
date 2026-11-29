@@ -14,12 +14,19 @@ class Span:
 
 
 @dataclass(frozen=True, slots=True)
+class Withdrawal:
+    key: str
+    at: datetime | None = None
+
+
+@dataclass(frozen=True, slots=True)
 class SponsorBrief:
     text: str
     as_of: datetime
     campaign_brief: dict[str, Any]
     terms: tuple[Span, ...]
     top_k: int
+    withdrawals: tuple[Withdrawal, ...] = ()
 
     @property
     def distinct_terms(self) -> frozenset[str]:
