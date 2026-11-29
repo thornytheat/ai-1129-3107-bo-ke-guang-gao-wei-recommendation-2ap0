@@ -1,0 +1,336 @@
+[
+  {
+    "id": "A-12",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "野径来信片中口播",
+    "index_text": "户外 跑步 徒步 清晨",
+    "group": "野径节目",
+    "facts": {
+      "topics": [
+        "城市跑步",
+        "徒步"
+      ],
+      "neighbors": [],
+      "frequency": 2,
+      "cpm": 1120,
+      "listeners": 42000,
+      "hours": 24,
+      "completion": 0.83,
+      "samples": 600
+    }
+  },
+  {
+    "id": "A-17",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "晨跑记事周二口播",
+    "index_text": "户外 跑步 马拉松",
+    "group": "晨间播客",
+    "facts": {
+      "topics": [
+        "城市跑步"
+      ],
+      "neighbors": [
+        "乳饮"
+      ],
+      "frequency": 1,
+      "cpm": 820,
+      "listeners": 45000,
+      "hours": 35,
+      "completion": 0.64,
+      "samples": 510
+    }
+  },
+  {
+    "id": "A-19",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "鞋评周末口播",
+    "index_text": "户外 跑步 球鞋",
+    "group": "野径节目",
+    "facts": {
+      "topics": [
+        "城市跑步",
+        "徒步"
+      ],
+      "neighbors": [
+        "鞋履"
+      ],
+      "frequency": 1,
+      "cpm": 710,
+      "listeners": 58900,
+      "hours": 22,
+      "completion": 0.85,
+      "samples": 220
+    }
+  },
+  {
+    "id": "A-23",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "户外热身临时档",
+    "index_text": "户外 跑步 清晨",
+    "group": "野径节目",
+    "facts": {
+      "topics": [
+        "城市跑步",
+        "徒步"
+      ],
+      "neighbors": [],
+      "frequency": 3,
+      "cpm": 700,
+      "listeners": 83000,
+      "hours": 11,
+      "completion": 0.92,
+      "samples": 450
+    }
+  },
+  {
+    "id": "A-32",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "走出地铁口下一站",
+    "index_text": "徒步 走路 户外",
+    "group": "城市传播",
+    "facts": {
+      "topics": [
+        "城市跑步",
+        "通勤"
+      ],
+      "neighbors": [],
+      "frequency": 0,
+      "cpm": 660,
+      "listeners": 30000,
+      "hours": 44,
+      "completion": 0.68,
+      "samples": 160
+    }
+  },
+  {
+    "id": "A-37",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "远山摄影专题",
+    "index_text": "户外 摄影 徒步",
+    "group": "无何影像",
+    "facts": {
+      "topics": [
+        "徒步",
+        "摄影"
+      ],
+      "neighbors": [],
+      "frequency": 0,
+      "cpm": 490,
+      "listeners": 84000,
+      "hours": 80,
+      "completion": 0.69,
+      "samples": 810
+    }
+  },
+  {
+    "id": "A-43",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "城市睡城录音",
+    "index_text": "生活 城市 夜班",
+    "group": "社区节目",
+    "facts": {
+      "topics": [
+        "通勤"
+      ],
+      "neighbors": [],
+      "frequency": 0,
+      "cpm": 800,
+      "listeners": 19000,
+      "hours": 18,
+      "completion": 0.89,
+      "samples": 260
+    }
+  },
+  {
+    "id": "A-48",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "田野上新小节目",
+    "index_text": "清晨 户外 徒步",
+    "group": "城市传播",
+    "facts": {
+      "topics": [
+        "徒步"
+      ],
+      "neighbors": [],
+      "frequency": 0,
+      "cpm": 650,
+      "listeners": 97000,
+      "hours": 30,
+      "completion": 0.99,
+      "samples": 3
+    }
+  },
+  {
+    "id": "A-12",
+    "revision": 2,
+    "published_at": "2026-11-29T13:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "野径来信片中口播 · 午后修订",
+    "index_text": "户外 跑步 徒步 清晨",
+    "group": "野径节目",
+    "facts": {
+      "topics": [
+        "城市跑步",
+        "徒步"
+      ],
+      "neighbors": [],
+      "frequency": 2,
+      "cpm": 1120,
+      "listeners": 42000,
+      "hours": 24,
+      "completion": 0.83,
+      "samples": 600
+    },
+    "future_fixture": true
+  },
+  {
+    "id": "A-12-REVIEW",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "野径来信片中口播",
+    "index_text": "户外 跑步 徒步 清晨",
+    "group": "野径节目",
+    "facts": {
+      "topics": null,
+      "neighbors": [],
+      "frequency": 2,
+      "cpm": 1120,
+      "listeners": 42000,
+      "hours": 24,
+      "completion": 0.83,
+      "samples": 600
+    }
+  },
+  {
+    "id": "A-12-CONFLICT",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "野径来信片中口播",
+    "index_text": "户外 跑步 徒步 清晨",
+    "group": "野径节目",
+    "facts": {
+      "topics": [
+        "城市跑步",
+        "徒步"
+      ],
+      "neighbors": [],
+      "frequency": 2,
+      "cpm": 1120,
+      "listeners": 42000,
+      "hours": 24,
+      "completion": 0.83,
+      "samples": 600
+    }
+  },
+  {
+    "id": "A-12-CONFLICT",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "野径来信片中口播 · 冲突回执",
+    "index_text": "户外 跑步 徒步 清晨",
+    "group": "野径节目",
+    "facts": {
+      "topics": [
+        "城市跑步",
+        "徒步"
+      ],
+      "neighbors": [],
+      "frequency": 2,
+      "cpm": 1120,
+      "listeners": 42000,
+      "hours": 24,
+      "completion": 0.83,
+      "samples": 600
+    }
+  },
+  {
+    "id": "A-12",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "野径来信片中口播",
+    "index_text": "户外 跑步 徒步 清晨",
+    "group": "野径节目",
+    "facts": {
+      "topics": [
+        "城市跑步",
+        "徒步"
+      ],
+      "neighbors": [],
+      "frequency": 2,
+      "cpm": 1120,
+      "listeners": 42000,
+      "hours": 24,
+      "completion": 0.83,
+      "samples": 600
+    }
+  },
+  {
+    "id": "A-48",
+    "revision": 1,
+    "published_at": "2026-10-21T09:00:00+08:00",
+    "effective_from": "2026-10-21T09:00:00+08:00",
+    "effective_to": "2026-11-20T08:00:00+08:00",
+    "status": "live",
+    "title": "田野上新小节目 · 初次登记",
+    "index_text": "清晨 户外 徒步",
+    "group": "城市传播",
+    "facts": {
+      "topics": [
+        "徒步"
+      ],
+      "neighbors": [],
+      "frequency": 0,
+      "cpm": 650,
+      "listeners": 97000,
+      "hours": 30,
+      "completion": 0.99,
+      "samples": 3
+    }
+  }
+]

@@ -1,0 +1,73 @@
+[
+  {
+    "key": "primary",
+    "label": "户外装备排期",
+    "judgments": {
+      "A-12": 3,
+      "A-17": 2,
+      "A-32": 1
+    },
+    "request": {
+      "text": "户外 跑步 清晨",
+      "as_of": "2026-11-29T11:00:00+08:00",
+      "top_k": 5,
+      "criteria": {
+        "category": "鞋履",
+        "audience": [
+          "城市跑步",
+          "徒步"
+        ],
+        "budget": 160000,
+        "percent": 75,
+        "spent": 330000,
+        "max_repeats": 3,
+        "hours": 72
+      }
+    }
+  },
+  {
+    "key": "secondary",
+    "label": "低频补量",
+    "judgments": {
+      "A-17": 3,
+      "A-32": 1
+    },
+    "request": {
+      "text": "户外 跑步",
+      "as_of": "2026-11-29T11:00:00+08:00",
+      "top_k": 5,
+      "criteria": {
+        "category": "鞋履",
+        "audience": [
+          "城市跑步"
+        ],
+        "budget": 85000,
+        "percent": 85,
+        "spent": 350000,
+        "max_repeats": 2,
+        "hours": 48
+      }
+    }
+  },
+  {
+    "key": "exception",
+    "label": "类目无目标",
+    "judgments": {},
+    "request": {
+      "text": "会计 从业",
+      "as_of": "2026-11-29T11:00:00+08:00",
+      "top_k": 5,
+      "criteria": {
+        "category": "记账",
+        "audience": [
+          "税务"
+        ],
+        "budget": 200000,
+        "percent": 70,
+        "spent": 50000,
+        "max_repeats": 4,
+        "hours": 72
+      }
+    }
+  }
+]
